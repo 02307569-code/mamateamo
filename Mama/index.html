@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para ti, Mamá 💌</title>
+    <link rel="icon" type="img/jpeg" href="img/nosotras.jpeg">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        rosa: '#FFE6EE',
+                        rosaFuerte: '#F16793',
+                        dorado: '#F9C80E',
+                        blancoRoto: '#FFF9FB',
+                    },
+                    fontFamily: {
+                        dulce: ['"Dancing Script"', 'cursive'],
+                        texto: ['"Lato"', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .perspective {
+                perspective: 1200px;
+            }
+            .cara {
+                backface-visibility: hidden;
+                -webkit-backface-visibility: hidden;
+            }
+            .abrir-sobre {
+                animation: abrirSobre 2s ease forwards;
+                cursor: default;
+            }
+            .sobre-cerrado {
+                cursor: pointer;
+                transition: transform 0.3s ease;
+            }
+            .sobre-cerrado:hover {
+                transform: scale(1.03);
+            }
+            .aparecer {
+                animation: aparecer 1.5s ease forwards;
+            }
+            .corazon-latido {
+                animation: latido 1.2s ease infinite alternate;
+            }
+            .flotar {
+                animation: flotar 3s ease-in-out infinite;
+            }
+            .desvanecer {
+                animation: desvanecer 0.8s ease forwards;
+            }
+            .corazon-volando {
+                position: absolute;
+                font-size: 24px;
+                animation: subirYDesvanecer 3s ease forwards;
+                pointer-events: none;
+            }
+            .pagina {
+                display: none;
+            }
+            .pagina.activa {
+                display: block;
+            }
+            .boton-navegacion {
+                transition: all 0.3s ease;
+            }
+            .boton-navegacion:hover {
+                transform: scale(1.1);
+            }
+            .boton-youtube {
+                transition: all 0.3s ease;
+                box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            }
+            .boton-youtube:hover {
+                transform: scale(1.05);
+                box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+            }
+
+            @keyframes abrirSobre {
+                0% { transform: rotateX(0deg); }
+                100% { transform: rotateX(-180deg); }
+            }
+            @keyframes aparecer {
+                0% { opacity: 0; transform: translateY(20px) scale(0.95); }
+                100% { opacity: 1; transform: translateY(0) scale(1); }
+            }
+            @keyframes latido {
+                0% { transform: scale(1); }
+                100% { transform: scale(1.2); }
+            }
+            @keyframes flotar {
+                0% { transform: translateY(0px) rotate(0deg); }
+                50% { transform: translateY(-12px) rotate(4deg); }
+                100% { transform: translateY(0px) rotate(0deg); }
+            }
+            @keyframes desvanecer {
+                0% { opacity: 1; }
+                100% { opacity: 0; visibility: hidden; }
+            }
+            @keyframes subirYDesvanecer {
+                0% { transform: translateY(0) scale(1); opacity: 1; }
+                100% { transform: translateY(-200px) scale(0.5); opacity: 0; }
+            }
+        }
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-gradient-to-br from-rosa to-pink-100 min-h-screen flex items-center justify-center overflow-hidden">
+
+    <!-- PANTALLA DE CONTRASEÑA -->
+    <div id="pantallaCodigo" class="absolute z-50 w-full h-full flex flex-col items-center justify-center bg-pink-50/90 backdrop-blur-md">
+        <div class="bg-white p-10 rounded-2xl shadow-2xl text-center max-w-md w-[90%] border-2 border-rosaFuerte">
+            <span class="text-6xl mb-4 block">🔒</span>
+            <h2 class="font-dulce text-3xl text-rosaFuerte font-bold mb-4">¡Feliz cumpleaños al amor de mi vida! 💖</h2>
+            <p class="text-gray-600 mb-6">Escribe tu fecha de nacimiento para ver tu sorpresa 🎂<br>
+            <small class="text-sm text-gray-500">(Ejemplo: 17 de junio escribe: <b>1706</b>)</small></p>
+            
+            <input 
+                type="text" 
+                id="codigoSecreto" 
+                placeholder="Ej: DDMM" 
+                class="w-full p-4 border-2 border-pink-200 rounded-lg text-center text-lg mb-4 focus:outline-none focus:border-rosaFuerte"
+            >
+            
+            <button 
+                id="botonAbrir" 
+                class="w-full bg-rosaFuerte hover:bg-pink-600 text-white font-bold py-3 px-6 rounded-lg transition-all transform hover:scale-105 shadow-lg"
+            >
+                Verificar ✅
+            </button>
+
+            <p id="mensajeError" class="text-red-500 mt-4 hidden">❌ Fecha incorrecta, intenta de nuevo.</p>
+        </div>
+    </div>
+
+    <!-- FLORES DECORATIVAS -->
+    <div class="absolute top-10 left-10 text-rosaFuerte text-4xl flotar">🌸</div>
+    <div class="absolute top-20 right-16 text-rosaFuerte text-3xl flotar" style="animation-delay: 0.5s">🌷</div>
+    <div class="absolute bottom-12 left-20 text-rosaFuerte text-4xl flotar" style="animation-delay: 1s">💐</div>
+    <div class="absolute bottom-20 right-12 text-rosaFuerte text-3xl flotar" style="animation-delay: 1.5s">🌻</div>
+
+    <!-- SOBRE Y CARTA -->
+    <div id="contenedorSobre" class="relative perspective w-[90%] max-w-lg h-[520px] my-10 invisible">
+        
+        <!-- Tapa del Sobre -->
+        <div id="tapaSobre" class="sobre-cerrado absolute top-0 left-0 w-full h-1/2 bg-rosaFuerte origin-bottom z-30 rounded-t-lg shadow-lg cara">
+            <div class="w-full h-full bg-gradient-to-b from-rosaFuerte to-pink-600 rounded-t-lg relative">
+                <div id="sello" class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 bg-white rounded-full flex items-center justify-center shadow-md border-2 border-dorado">
+                    <span class="text-dorado text-2xl corazon-latido">❤️</span>
+                </div>
+                <p id="textoClick" class="absolute bottom-4 left-1/2 -translate-x-1/2 text-white font-bold text-lg text-center bg-pink-500/70 px-3 py-1 rounded-full">👆 Haz clic aquí para abrir</p>
+            </div>
+        </div>
+
+        <!-- Cuerpo del Sobre -->
+        <div class="absolute bottom-0 left-0 w-full h-3/4 bg-rosaFuerte rounded-b-lg shadow-xl z-20"></div>
+
+        <!-- LA CARTA CON PÁGINAS -->
+        <div id="carta" class="aparecer absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[88%] h-[92%] bg-blancoRoto rounded-lg shadow-2xl p-8 z-40 overflow-y-auto hidden">
+            
+            <div class="text-center mb-6">
+                <h1 class="font-dulce text-[clamp(2rem,5vw,3rem)] text-rosaFuerte font-bold">¡Te amo Mamá! 💖</h1>
+                <div class="flex justify-center gap-3 my-4">
+                    <span class="corazon-latido text-red-500 text-2xl">❤️</span>
+                    <span class="corazon-latido text-red-400 text-2xl" style="animation-delay: 0.3s">💕</span>
+                    <span class="corazon-latido text-red-500 text-2xl" style="animation-delay: 0.6s">❤️</span>
+                </div>
+            </div>
+
+
+            <!-- ✅ PÁGINA 1: CARTA PRINCIPAL Y REGALO -->
+            <div id="pagina1" class="pagina activa">
+                
+                <!-- ✅ EL REGALO QUE SE PUEDE DAR CLIC -->
+                <div id="cajaRegalo" class="w-full flex flex-col items-center justify-center mb-8 cursor-pointer aparecer">
+                    <div class="relative hover:scale-105 transition-transform">
+                        <span class="text-8xl text-rosaFuerte">🎁</span>
+                    </div>
+                    <p class="font-dulce text-xl text-rosaFuerte mt-3 font-bold">👆 Haz clic en el regalo </p>
+                </div>
+
+                <!-- ✅ FOTO SORPRESA (aparece al hacer clic en el regalo) -->
+                <div id="fotoBebe" class="hidden w-full flex flex-col items-center mb-8 aparecer">
+                    <div class="relative group">
+                        <img 
+                            src="img/nosotras.jpeg " 
+                            alt="Tú y yo cuando era bebé" 
+                            class="w-[280px] h-[220px] object-cover rounded-lg shadow-xl border-4 border-white transform -rotate-1"
+                        >
+                        <div class="absolute -top-3 -right-3 text-yellow-400 text-3xl">🌟</div>
+                        <div class="absolute -bottom-3 -left-3 text-pink-400 text-3xl">👶</div>
+                    </div>
+                    <p class="font-dulce text-lg text-rosaFuerte mt-3 font-bold">¡Mira! Desde pequeñita te amo con todo mi corazon ❤️</p>
+                </div>
+
+                <!-- TEXTO DE LA CARTA 1 -->
+                <div class="font-texto text-gray-700 text-lg leading-relaxed space-y-4">
+                    <p>Para mi madre hermosa,</p>
+
+                    <p>Hoy quiero darte las gracias por ser mi mama,gracias a ti es que sueño,tengo metas y soy feliz. ❤️</p>
+
+                    <p>No puedo evitar las ganas de llorar cuando cumples años y verte crecer mami porque aveces pienso que eres eterna y te trato mal y no te valoro, mami quiero que sepas que eres todo lo que tengo y lo que mas amo en todo el mundo,eres mi inspiracion mas grande y lo que me hace motivarme,todo lo que hago lo hago pensando en ti mama,eres mi ejemplo a seguir, la mujer más fuerte y hermosa que conozco. Gracias por cada consejo, cada abrazo y por hacer de mi vida tan bonita,gracias por compartir conmigo toda tu saviduria y todo tu amor. Mama si hoy sueño es por ti y si mañana triunfo sera para ti. Tu mereces el cielo entero,y yo me encargare de pintartelo de amor. ✨.</p>
+
+                    <p>Esta foto es uno de mis tesoros: ver que desde el primer momento fuiste tú mi amor mas grande. ¡Soy muy afortunada por ser tu palomita blanca! 📸💞</p>
+
+                    <p>Espero que siempre seas muy feliz, porque te mereces todo lo bueno, bonito y maravilloso del universo 🌟.</p>
+                    <p> Feliz cumpleaños Mama</p>
+                </div>
+            </div>
+
+
+            <!-- ✅ PÁGINA 2: CANCIÓN (ENLACE A YOUTUBE) Y OTRA CARTA -->
+            <div id="pagina2" class="pagina">
+                
+                <div class="text-center mb-6">
+                    <h2 class="font-dulce text-3xl text-rosaFuerte font-bold mb-3">🎶 Escucha esta canción</h2>
+                    <p class="text-gray-600 italic">Dedicada especialmente para ti</p>
+                </div>
+
+                <!-- ✅ BOTÓN DE YOUTUBE (¡ESTE SÍ FUNCIONA SEGURO!) -->
+                <div class="flex justify-center mb-8">
+                    <a 
+                        href="https://youtu.be/eFWUnHJWwCg?si=-PXDxIuhPsJhKlxV" 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        class="boton-youtube flex items-center gap-3 bg-red-600 hover:bg-red-700 text-white font-bold py-4 px-8 rounded-full text-lg"
+                    >
+                        <i class="fa fa-youtube-play text-2xl"></i>
+                        ▶️ Toca aquí para escuchar la canción 🎶
+                    </a>
+                </div>
+
+                <!-- TEXTO DE LA CARTA 2 -->
+                <div class="font-texto text-gray-700 text-lg leading-relaxed space-y-4 bg-pink-50 p-5 rounded-xl border border-rosa">
+                    <p>Mi querida Madre,</p>
+
+                    <p>Esta canción me recuerda a ti, a tu voz, a tu calma y a todo el amor que me das. Cada nota suena como un abrazo tuyo. 🎵❤️</p>
+
+                    <p>No existen palabras suficientes para agradecerte por todo lo que has hecho y haces por mí. Me diste la vida, me enseñaste a ser fuerte y buena persona, y siempre estás ahí sin importar qué pase.</p>
+
+                    <p>Quiero que sepas que siempre estaré agradecida y que te llevaré en mi corazón a todos lados. Eres mi raíz,mi cielo y no me veo sin ti.</p>
+
+                    <p class="text-right font-dulce text-xl text-rosaFuerte font-bold mt-6">
+                        Te amaré eternamente,<br>
+                        Yuriko Chang Verduzco ❤️♾️
+                    </p>
+                </div>
+            </div>
+
+
+            <!-- BOTONES DE NAVEGACIÓN ENTRE PÁGINAS -->
+            <div class="flex justify-between items-center mt-8 pt-4 border-t border-pink-200">
+                <button id="btnAnterior" class="boton-navegacion hidden bg-gray-200 hover:bg-gray-300 text-gray-700 px-4 py-2 rounded-full font-bold">
+                    ⬅️ Anterior
+                </button>
+                <div></div>
+                <button id="btnSiguiente" class="boton-navegacion bg-rosaFuerte hover:bg-pink-600 text-white px-4 py-2 rounded-full font-bold shadow">
+                    Siguiente ➡️
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // ✅ CAMBIA ESTA FECHA POR LA DE TU MAMÁ
+        const FECHA_CORRECTA = "1706"; // <--- PON AQUÍ LA FECHA (Ej: 15 de Agosto = 1508)
+
+        // ELEMENTOS GENERALES
+        var pantallaCodigo = document.getElementById('pantallaCodigo');
+        var contenedorSobre = document.getElementById('contenedorSobre');
+        var codigoSecreto = document.getElementById('codigoSecreto');
+        var botonAbrir = document.getElementById('botonAbrir');
+        var mensajeError = document.getElementById('mensajeError');
+        var tapaSobre = document.getElementById('tapaSobre');
+        var carta = document.getElementById('carta');
+        var sello = document.getElementById('sello');
+        var textoClick = document.getElementById('textoClick');
+        
+        // ELEMENTOS DEL REGALO Y FOTO
+        var cajaRegalo = document.getElementById('cajaRegalo');
+        var fotoBebe = document.getElementById('fotoBebe');
+
+        // ELEMENTOS DE PÁGINAS
+        var pagina1 = document.getElementById('pagina1');
+        var pagina2 = document.getElementById('pagina2');
+        var btnAnterior = document.getElementById('btnAnterior');
+        var btnSiguiente = document.getElementById('btnSiguiente');
+        var paginaActual = 1;
+
+        // VERIFICAR FECHA
+        function verificarCodigo() {
+            var valor = codigoSecreto.value.trim();
+            if(valor === FECHA_CORRECTA) {
+                pantallaCodigo.classList.add('desvanecer');
+                setTimeout(function(){
+                    pantallaCodigo.style.display = 'none';
+                    contenedorSobre.classList.remove('invisible');
+                }, 1000);
+            } else {
+                mensajeError.classList.remove('hidden');
+                codigoSecreto.value = '';
+                setTimeout(function(){
+                    mensajeError.classList.add('hidden');
+                }, 2000);
+            }
+        }
+
+        // ABRIR SOBRE AL HACER CLIC
+        function abrirSobre() {
+            tapaSobre.classList.remove('sobre-cerrado');
+            tapaSobre.classList.add('abrir-sobre');
+            if(sello) sello.style.display = 'none';
+            if(textoClick) textoClick.style.display = 'none';
+
+            // CORAZONES VOLANDO
+            for(var i=0; i<15; i++) {
+                setTimeout(crearCorazon, i * 150);
+            }
+
+            setTimeout(function(){
+                carta.classList.remove('hidden');
+                carta.classList.add('aparecer');
+            }, 2000);
+        }
+
+        function crearCorazon() {
+            var corazones = ['❤️','💕','💖','💓'];
+            var corazon = document.createElement('div');
+            corazon.innerHTML = corazones[Math.floor(Math.random() * corazones.length)];
+            corazon.className = 'corazon-volando';
+            corazon.style.left = Math.random() * 100 + '%';
+            corazon.style.bottom = '20%';
+            document.body.appendChild(corazon);
+            setTimeout(function(){ corazon.remove(); }, 3000);
+        }
+
+        // ✅ FUNCIÓN DEL REGALO: AL DAR CLIC SALE LA FOTO
+        function mostrarFotoRegalo() {
+            cajaRegalo.classList.add('desvanecer');
+            setTimeout(function(){
+                cajaRegalo.style.display = 'none';
+                fotoBebe.classList.remove('hidden');
+                fotoBebe.classList.add('aparecer');
+            }, 800);
+        }
+
+        // ✅ NAVEGACIÓN ENTRE PÁGINAS
+        function cambiarPagina(direccion) {
+            paginaActual += direccion;
+
+            if(paginaActual === 1) {
+                pagina2.classList.remove('activa');
+                pagina1.classList.add('activa');
+                btnAnterior.classList.add('hidden');
+                btnSiguiente.classList.remove('hidden');
+            } 
+            else if(paginaActual === 2) {
+                pagina1.classList.remove('activa');
+                pagina2.classList.add('activa');
+                btnAnterior.classList.remove('hidden');
+                btnSiguiente.classList.add('hidden');
+            }
+        }
+
+        // EVENTOS
+        botonAbrir.addEventListener('click', verificarCodigo);
+        codigoSecreto.addEventListener('keypress', function(e) {
+            if(e.key === 'Enter') verificarCodigo();
+        });
+        tapaSobre.addEventListener('click', abrirSobre);
+        
+        // Evento del regalo
+        cajaRegalo.addEventListener('click', mostrarFotoRegalo);
+
+        // Eventos de botones de páginas
+        btnSiguiente.addEventListener('click', function() { cambiarPagina(1); });
+        btnAnterior.addEventListener('click', function() { cambiarPagina(-1); });
+    </script>
+
+</body>
+</html>
